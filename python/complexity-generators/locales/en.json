@@ -1,0 +1,44 @@
+{
+    "tgen": {
+      "sizeMod": {
+        "exact": "Exact (= size)",
+        "range_1_to_size": "Random in [1, size]",
+        "range_0_to_size_minus_1": "Random in [0, size - 1]",
+        "size_minus_1": "size - 1",
+        "size_plus_1": "size + 1",
+        "half": "floor(size / 2)",
+        "range_1_to_half": "Random in [1, size / 2]"
+      },
+      "sizeModDesc": {
+        "exact": "Matches the referenced size exactly.",
+        "range_1_to_size": "Random integer from 1 up to the referenced size.",
+        "range_0_to_size_minus_1": "Random 0-based index below the referenced size.",
+        "size_minus_1": "One less than the referenced size (min 0).",
+        "size_plus_1": "One more than the referenced size.",
+        "half": "Half of the referenced size (min 1).",
+        "range_1_to_half": "Random integer between 1 and half the referenced size."
+      },
+      "bind": {
+        "randomFrom": "Random from {label}",
+        "sizeLabel": "{label} (Size)",
+        "stringUsing": "String Using {label}",
+        "samplePlural": "Sample {label}"
+      },
+      "bindOpt": {
+        "sizeRelation": "Size Relation",
+        "itemFormat": "Item Format",
+        "pairTuple": "Tuples (u, v)",
+        "pairList": "Lists [u, v]",
+        "pairTupleDesc": "Formats each pair/query as a Python tuple (u, v).",
+        "pairListDesc": "Formats each pair/query as a Python list [u, v]."
+      },
+      "err": {
+        "missingSource": "Referenced upstream argument no longer exists or appears later in the list.",
+        "missingExport": "\"{arg}\" does not provide \"{exportId}\".",
+        "exportUnavailable": "\"{arg} → {label}\" is unavailable under \"{arg}\"'s current settings.",
+        "thisParam": "this parameter",
+        "typeMismatch": "\"{arg} → {label}\" produces {type}, which is incompatible with {consumer}.",
+        "invalidSizeRef": "Referenced upstream size is unavailable."
+      }
+    }
+  }

@@ -1,0 +1,12 @@
+[
+  "array.js",
+  "bindings.js",
+  "engine.js",
+  "graph.js",
+  "matrix.js",
+  "primitives.js",
+  "resolver.js",
+  "rng.js",
+  "tree.js",
+  "types.js"
+]

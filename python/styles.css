@@ -1,0 +1,838 @@
+/* ========== Complexity Plotter ========== */
+.cplot-shell {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.45rem;
+    height: 100%;
+    min-height: 0;
+    padding: 0.55rem;
+    overflow: hidden;
+}
+
+.cplot-toolbar {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+}
+
+.cplot-toolbar-left,
+.cplot-toolbar-right {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.cplot-seg {
+    display: inline-flex;
+    padding: 0.1rem;
+    background-color: var(--bg-elevated);
+    border: 0.0625rem solid var(--border-color);
+}
+
+.cplot-seg-btn {
+    height: 1.55rem;
+    padding: 0 0.5rem;
+    background: transparent;
+    border: none;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.cplot-seg-btn.active {
+    background-color: var(--bg-active-item);
+    font-weight: 600;
+    color: var(--text-bright);
+}
+
+.cplot-x-select-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.cplot-x-select {
+    width: auto !important;
+    min-width: 4rem;
+    height: 1.65rem !important;
+    min-height: 1.65rem !important;
+    padding: 0 0.4rem !important;
+    font-size: 0.76rem;
+}
+
+.cplot-ref-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.cplot-btn {
+    height: 1.65rem !important;
+    min-height: 1.65rem !important;
+    padding: 0 0.5rem !important;
+    font-size: 0.76rem;
+}
+
+.cplot-canvas-stage {
+    position: relative;
+    flex: 1;
+    min-height: 11rem;
+    background-color: var(--bg-card);
+    border: 0.0625rem solid var(--border-color);
+    overflow: hidden;
+}
+
+.cplot-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+}
+
+.cplot-tooltip {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 8.5rem;
+    padding: 0.4rem 0.55rem;
+    background-color: var(--bg-elevated);
+    border: 0.0625rem solid var(--border-color);
+    box-shadow: 0 0.35rem 1rem rgba(0, 0, 0, 0.35);
+    font-size: 0.76rem;
+    pointer-events: none;
+}
+
+.cplot-tt-head {
+    padding-bottom: 0.15rem;
+    border-bottom: 0.0625rem solid var(--border-color);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--text-bright);
+}
+
+.cplot-tt-row {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.cplot-tt-dot {
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+}
+
+.cplot-tt-name {
+    flex: 1;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.cplot-tt-val {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--text-bright);
+}
+
+.cplot-crossovers {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.cplot-crossover-pill {
+    padding: 0.15rem 0.45rem;
+    background-color: var(--bg-elevated);
+    border: 0.0625rem solid var(--accent-primary);
+    font-size: 0.74rem;
+    color: var(--text-primary);
+}
+
+.cplot-legend {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    max-height: 5.5rem;
+    overflow-y: auto;
+}
+
+.cplot-series-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.45rem;
+    background-color: var(--bg-elevated);
+    border: 0.0625rem solid var(--border-color);
+    font-size: 0.78rem;
+}
+
+.cplot-series-chip.is-hidden {
+    opacity: 0.5;
+}
+
+.cplot-color-swatch {
+    flex-shrink: 0;
+    width: 0.72rem;
+    height: 0.72rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.cplot-series-name {
+    font-weight: 600;
+    color: var(--text-bright);
+    cursor: text;
+}
+
+.cplot-series-bigo {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.cplot-series-del {
+    padding: 0 0.15rem;
+    background: transparent;
+    border: none;
+    line-height: 1;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.cplot-series-del:hover {
+    color: var(--danger-color);
+}
+
+.cplot-rename-input {
+    width: 8rem !important;
+    height: 1.4rem !important;
+    min-height: 1.4rem !important;
+    padding: 0 0.3rem !important;
+    font-size: 0.76rem;
+}
+
+.cplot-mini-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 0.6rem;
+    background-color: var(--bg-elevated);
+    border: 0.0625rem solid var(--border-color);
+}
+
+.cplot-mini-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.cplot-mini-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.cplot-mini-canvas {
+    display: block;
+    width: 100%;
+    height: 8.5rem;
+}
+
+/* ========== Universal Testcase & Complexity Generator Modal ========== */
+.modal-window:has(.tgen-shell) {
+    width: min(92rem, 96vw);
+    min-width: min(92rem, 96vw);
+    max-width: 96vw;
+    height: min(56rem, 92dvh);
+    min-height: min(56rem, 92dvh);
+    max-height: 92dvh;
+}
+
+.modal-body:has(.tgen-shell) {
+    flex: 1;
+    gap: 0;
+    min-height: 0;
+    padding: 0.65rem;
+    overflow: hidden;
+}
+
+.tgen-shell {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.65rem;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.tgen-topbar {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.75rem;
+    background-color: var(--bg-card-header);
+    border: 0.0625rem solid var(--border-color);
+}
+
+.tgen-sig-wrap {
+    display: flex;
+    flex: 1 1 18rem;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.tgen-sig-code {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--accent-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tgen-sig-hint {
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tgen-topbar-actions {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    max-width: 100%;
+}
+
+.tgen-scroll-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    min-height: 0;
+    padding: 0.25rem 0.25rem calc(min(56rem, 75dvh) - 16rem) 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+}
+
+.tgen-section {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+    background-color: var(--bg-card);
+    border: 0.0625rem solid var(--border-color);
+}
+
+.tgen-section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.55rem 0.75rem;
+    background-color: var(--bg-card-header);
+    border-bottom: 0.0625rem solid var(--border-color);
+}
+
+.tgen-section-title {
+    margin: 0;
+    font-weight: 600;
+    color: var(--text-bright);
+}
+
+.tgen-section-desc {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.35;
+    color: var(--text-muted);
+}
+
+.tgen-section-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background-color: var(--bg-elevated);
+}
+
+.tgen-globals-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.tgen-global-row {
+    display: grid;
+    grid-template-columns: 3.5rem 7rem 1fr auto;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.tgen-global-name {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--text-bright);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tgen-global-add-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-top: 0.65rem;
+    border-top: 0.0625rem solid var(--border-color);
+}
+
+.tgen-global-add-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.tgen-var-name-input {
+    width: 8.5rem !important;
+}
+
+.tgen-var-bound-input {
+    width: 6.5rem !important;
+}
+
+.tgen-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 0.75rem 1.25rem;
+}
+
+.tgen-control-group {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.tgen-control-label {
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.tgen-tle-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+}
+
+.tgen-tle-group input[type="range"].vscode-slider {
+    flex: 1;
+}
+
+.tgen-mono-val {
+    font-family: var(--font-mono);
+    color: var(--text-bright);
+    white-space: nowrap;
+}
+
+.tgen-shell input[type="range"].vscode-slider {
+    width: 100%;
+}
+
+.tgen-add-bar {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.65rem 0.75rem;
+    background-color: var(--bg-elevated);
+    border-bottom: 0.0625rem solid var(--border-color);
+}
+
+.tgen-plugin-radio-group {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+}
+
+.tgen-plugin-radio-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: calc(var(--control-btn-height-desktop) * 1.45);
+    min-height: calc(var(--control-btn-height-desktop) * 1.45);
+    padding: 0 0.65rem;
+    background-color: var(--bg-input);
+    border: 0.0625rem solid var(--border-color);
+    color: var(--text-primary);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.tgen-plugin-radio-option:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--accent-primary);
+}
+
+.tgen-plugin-radio-option.is-selected {
+    background-color: var(--bg-active-item);
+    border-color: var(--accent-primary);
+    color: var(--text-bright);
+}
+
+.tgen-args-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.75rem;
+}
+
+.tgen-empty-args {
+    padding: 1.5rem 1rem;
+    background-color: var(--bg-elevated);
+    border: 0.0625rem dashed var(--border-color);
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.tgen-arg-card {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+    background-color: var(--bg-elevated);
+    border: 0.0625rem solid var(--border-color);
+}
+
+.tgen-arg-header {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.5rem 0.6rem;
+    padding: 0.45rem 0.65rem;
+    background-color: var(--bg-card-header);
+    border-bottom: 0.0625rem solid var(--border-color);
+}
+
+.tgen-arg-name-input {
+    flex-shrink: 0;
+    width: 10rem !important;
+    font-family: var(--font-mono);
+    font-weight: 600;
+}
+
+.tgen-arg-badges {
+    display: flex;
+    flex: 1 1 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.55rem;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.tgen-arg-actions {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: auto;
+}
+
+.tgen-arg-type-badge {
+    max-width: 100%;
+    padding: 0.15rem 0.5rem;
+    background-color: var(--bg-card);
+    border: 0.0625rem solid var(--border-color);
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tgen-arg-binding-wrap {
+    padding: 0.75rem 0.75rem 0 0.75rem;
+}
+
+.tgen-fields-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    gap: 0.75rem 1rem;
+    padding: 0.75rem;
+}
+
+.tgen-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.tgen-field-check {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: calc(var(--control-btn-height-desktop) * 1.45);
+    font-weight: 500;
+    color: var(--text-bright);
+    cursor: pointer;
+}
+
+.tgen-field-label {
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tgen-field-desc {
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+
+.tgen-field-pair {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.tgen-field-pair > * {
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.tgen-vfs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--bg-elevated);
+    border-top: 0.0625rem solid var(--border-color);
+}
+
+.tgen-footer {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.65rem;
+}
+
+.tgen-shell .param-input-field {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.tgen-shell .param-input-field,
+.tgen-shell .vscode-btn-secondary,
+.tgen-shell .vscode-btn-primary {
+    height: calc(var(--control-btn-height-desktop) * 1.45);
+    min-height: calc(var(--control-btn-height-desktop) * 1.45);
+    padding: 0 0.65rem;
+}
+
+.tgen-shell .vscode-btn-primary,
+.tgen-shell .vscode-btn-secondary {
+    width: auto;
+}
+
+.tgen-icon-btn {
+    width: calc(var(--control-btn-height-desktop) * 1.45) !important;
+    min-width: calc(var(--control-btn-height-desktop) * 1.45);
+    padding: 0 !important;
+}
+
+.tgen-cases-input {
+    width: 6rem !important;
+    text-align: center;
+}
+
+.tgen-seed-input {
+    width: 8rem !important;
+    font-family: var(--font-mono);
+}
+
+.tgen-hidden {
+    display: none !important;
+}
+
+@media (max-width: 900px) {
+    .modal-window:has(.tgen-shell) {
+        width: 96vw;
+        min-width: 96vw;
+        max-width: 96vw;
+        height: 92dvh;
+        min-height: 92dvh;
+        max-height: 92dvh;
+    }
+
+    .tgen-topbar {
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+
+    .tgen-sig-wrap {
+        flex: 1 1 100%;
+    }
+
+    .tgen-sig-code,
+    .tgen-sig-hint {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .tgen-topbar-actions {
+        width: 100%;
+        gap: 0.35rem;
+    }
+
+    .tgen-scroll-body {
+        padding: 0.25rem 0.25rem 1.5rem 0;
+    }
+
+    .tgen-global-row {
+        grid-template-columns: minmax(2.5rem, auto) minmax(4.5rem, 6rem) minmax(0, 1fr) auto;
+        gap: 0.4rem;
+    }
+
+    .tgen-var-name-input,
+    .tgen-var-bound-input {
+        flex: 1 1 5.5rem;
+        width: auto !important;
+        min-width: 0;
+    }
+
+    .tgen-settings-grid,
+    .tgen-fields-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tgen-control-group {
+        flex-wrap: wrap;
+    }
+
+    .tgen-plugin-radio-option {
+        max-width: 100%;
+        height: auto;
+        min-height: calc(var(--control-btn-height-mobile) * 1.35);
+        padding: 0.25rem 0.55rem;
+        white-space: normal;
+    }
+
+    .tgen-arg-header {
+        flex-wrap: wrap;
+        gap: 0.45rem;
+    }
+
+    .tgen-arg-name-input {
+        order: 1;
+        flex: 1 1 0;
+        width: 0 !important;
+        min-width: 4rem;
+        max-width: 100%;
+    }
+
+    .tgen-arg-actions {
+        order: 2;
+        margin-left: 0;
+    }
+
+    .tgen-arg-badges {
+        order: 3;
+        flex: 1 0 100%;
+    }
+
+    .tgen-arg-type-badge {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .tgen-field-label {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .tgen-field-pair {
+        flex-wrap: wrap;
+    }
+
+    .tgen-field-pair > * {
+        flex: 1 1 8.5rem;
+    }
+
+    .tgen-shell .param-input-field {
+        height: calc(var(--control-btn-height-mobile) * 1.5);
+        min-height: calc(var(--control-btn-height-mobile) * 1.5);
+    }
+
+    .tgen-shell .vscode-btn-secondary,
+    .tgen-shell .vscode-btn-primary {
+        height: auto;
+        min-height: calc(var(--control-btn-height-mobile) * 1.35);
+        padding: 0.3rem 0.55rem;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .tgen-icon-btn {
+        width: calc(var(--control-btn-height-mobile) * 1.35) !important;
+        min-width: calc(var(--control-btn-height-mobile) * 1.35);
+        height: calc(var(--control-btn-height-mobile) * 1.35) !important;
+        padding: 0 !important;
+    }
+
+    .tgen-footer > button {
+        flex: 1 1 auto;
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "global-plugin",
+  "name": "Python Runtime & Workbench",
+  "tabLabel": "Python",
+  "slug": "python",
+  "version": "1.0.0",
+  "description": "Pyodide Python execution, Jedi autocomplete, step-by-step tracing, TLE checker, complexity plotter, and testcase generator.",
+  "extensions": [".py"],
+  "tags": ["Runtime", "Python", "Pyodide"]
+}
